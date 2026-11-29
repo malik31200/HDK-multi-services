@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Photos et vidéos originales du client (non publiées)
+photos-originales/

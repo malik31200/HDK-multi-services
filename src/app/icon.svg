@@ -1,0 +1,7 @@
+<!-- Favicon provisoire : à remplacer par le logo du client. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#0f2147"/>
+  <path d="M6 22h20" stroke="#d8ae52" stroke-width="2"/>
+  <path d="M8 22v-4M12 22v-2M16 22v-4M20 22v-2M24 22v-4" stroke="#d8ae52" stroke-width="1.5"/>
+  <path d="M10 8v9M10 12.5h7M17 8v9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
