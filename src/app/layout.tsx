@@ -34,7 +34,7 @@ const businessSchema = {
     ? {
         url: homeUrl,
         logo: new URL("/logo.webp", homeUrl).toString(),
-        image: new URL("/realisations/sdb-verte-1.webp", homeUrl).toString(),
+        image: new URL("/realisations/cuisine-ilot-apres.webp", homeUrl).toString(),
       }
     : {}),
 };

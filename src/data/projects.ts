@@ -209,10 +209,10 @@ export const gallery: GalleryPhoto[] = [
 /** Photos utilisées ailleurs sur le site (hero, cartes, pages services). */
 export const sitePhotos = {
   hero: {
-    src: "/realisations/sdb-verte-1.webp",
-    alt: "Salle de bain rénovée : faïence verte en chevrons, vasque à poser et appliques dorées",
-    width: 900,
-    height: 1200,
+    src: "/realisations/cuisine-ilot-apres.webp",
+    alt: "Pièce de vie rénovée : cuisine avec îlot central, meubles en bois, sol stratifié et mur de briques",
+    width: 1200,
+    height: 900,
   },
   bathroom: {
     src: "/realisations/sdb-verte-2.webp",
@@ -227,8 +227,8 @@ export const sitePhotos = {
     height: 1350,
   },
   kitchen: {
-    src: "/realisations/cuisine-ilot-apres.webp",
-    alt: "Cuisine rénovée avec îlot central et meubles hauts en bois",
+    src: "/realisations/cuisine-orange.webp",
+    alt: "Cuisine blanche avec îlot et plan de travail bois",
     width: 1200,
     height: 900,
   },

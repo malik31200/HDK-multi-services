@@ -49,16 +49,18 @@ export default function Home() {
               <CallButton />
             </div>
           </div>
-          <Image
-            className="hero-visual"
-            src={sitePhotos.hero.src}
-            alt={sitePhotos.hero.alt}
-            width={sitePhotos.hero.width}
-            height={sitePhotos.hero.height}
-            sizes="(min-width: 768px) 55vw, 100vw"
-            priority
-            fetchPriority="high"
-          />
+          <div className="hero-frame">
+            <Image
+              className="hero-visual"
+              src={sitePhotos.hero.src}
+              alt={sitePhotos.hero.alt}
+              width={sitePhotos.hero.width}
+              height={sitePhotos.hero.height}
+              sizes="(min-width: 768px) 55vw, 100vw"
+              priority
+              fetchPriority="high"
+            />
+          </div>
         </div>
       </section>
 

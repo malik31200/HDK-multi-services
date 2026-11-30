@@ -629,12 +629,60 @@ textarea {
   padding-inline: 0.75rem;
 }
 
+.hero-frame {
+  overflow: hidden;
+  border-radius: var(--rayon-image);
+}
+
 .hero-visual {
   width: 100%;
   height: 16rem;
-  border-radius: var(--rayon-image);
   object-fit: cover;
-  object-position: 50% 55%;
+  object-position: 45% 60%;
+}
+
+/*
+ * Le seul moment animé du site, au chargement de l'accueil :
+ * un voile découvre la photo et le mètre ruban se déroule.
+ * La photo est peinte dès la première image sous le voile : le LCP n'est pas retardé.
+ */
+.hero-frame {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-frame::after {
+    position: absolute;
+    inset: 0;
+    background: var(--fond);
+    content: "";
+    pointer-events: none;
+    animation: voile-leve 900ms 100ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .hero .tape-mark {
+    animation: ruban-deroule 700ms 200ms cubic-bezier(0.3, 0.8, 0.3, 1) both;
+  }
+}
+
+@keyframes voile-leve {
+  from {
+    clip-path: inset(0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes ruban-deroule {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
 }
 
 @media (min-width: 768px) {
@@ -667,7 +715,7 @@ textarea {
 
   .hero-visual {
     height: auto;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
   }
 }
 
