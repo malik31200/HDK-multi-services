@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BeforeAfterPair } from "@/components/before-after-pair";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
-import { gallery, projects } from "@/data/projects";
+import { gallery, galleryGroups, projects } from "@/data/projects";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata(
   "Réalisations",
-  "Photos de chantiers de rénovation intérieure à Toulouse et aux alentours : salles de bain, cuisines, placo, sols et peinture.",
+  "Photos de chantiers de rénovation intérieure à Toulouse et aux alentours : salles de bain, cuisines, séjours, peinture, placo et mezzanine.",
   "/realisations/",
 );
 
@@ -17,27 +18,34 @@ export default function ProjectsPage() {
   return (
     <main>
       <PageHero title="Réalisations">
-        Des chantiers en photos : salles de bain, cuisines, cloisons, sols.
+        Des chantiers en photos : salles de bain, cuisines, séjours, finitions.
       </PageHero>
 
       <section className="section" aria-labelledby="avant-apres">
         <div className="container">
-          <SectionHeading id="avant-apres" title="Avant / après">
-            Faites glisser le curseur pour comparer.
-          </SectionHeading>
+          <SectionHeading id="avant-apres" title="Avant / après" />
           <ul className="project-list">
             {projects.map((project, index) => (
               <li key={project.title}>
                 <h3>{project.title}</h3>
                 <p className="project-meta">{project.summary}</p>
-                <BeforeAfterSlider
-                  before={{ src: project.beforeImage, alt: project.altText.before }}
-                  after={{ src: project.afterImage, alt: project.altText.after }}
-                  beforeLabel={project.beforeLabel}
-                  width={project.width}
-                  height={project.height}
-                  priority={index === 0}
-                />
+                {project.display === "slider" ? (
+                  <>
+                    <BeforeAfterSlider
+                      before={project.before}
+                      after={project.after}
+                      beforeLabel={project.beforeLabel}
+                      width={project.after.width}
+                      height={project.after.height}
+                      priority={index === 0}
+                    />
+                    <p className="project-hint">
+                      Faites glisser le curseur pour comparer.
+                    </p>
+                  </>
+                ) : (
+                  <BeforeAfterPair project={project} compact priority={index === 0} />
+                )}
               </li>
             ))}
           </ul>
@@ -47,25 +55,31 @@ export default function ProjectsPage() {
       <section className="section section-white" aria-labelledby="galerie">
         <div className="container">
           <SectionHeading id="galerie" title="Autres chantiers" />
-          <ul className="gallery">
-            {gallery.map((photo) => (
-              <li key={photo.src}>
-                <figure>
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    sizes="(min-width: 1100px) 25vw, (min-width: 768px) 33vw, 50vw"
-                  />
-                  <figcaption>
-                    <span className="gallery-category">{photo.category}</span>
-                    {photo.caption}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
+          {galleryGroups.map((group) => {
+            const photos = gallery.filter((item) => item.category === group.category);
+            if (photos.length === 0) return null;
+            return (
+              <div className="gallery-group" key={group.category}>
+                <h3>{group.title}</h3>
+                <ul className="gallery">
+                  {photos.map((item) => (
+                    <li key={item.src}>
+                      <figure>
+                        <Image
+                          src={item.src}
+                          alt={item.alt}
+                          width={item.width}
+                          height={item.height}
+                          sizes="(min-width: 1100px) 25vw, (min-width: 768px) 33vw, 50vw"
+                        />
+                        <figcaption>{item.caption}</figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </section>
 

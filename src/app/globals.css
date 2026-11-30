@@ -1424,8 +1424,32 @@ textarea {
   }
 }
 
+/* Curseur : même format 4:3 pour tous, photos recadrées au centre. */
 .ba-slider .ba-image {
-  aspect-ratio: 1 / 1;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-position: 50% 60%;
+}
+
+.project-hint {
+  margin-top: 0.5rem;
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+}
+
+/* Paire dans une colonne étroite : toujours côte à côte. */
+.ba-pair-compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.ba-pair-compact img {
+  aspect-ratio: 3 / 4;
+}
+
+.ba-pair-compact .ba-tag {
+  top: 0.5rem;
+  left: 0.5rem;
 }
 
 .gallery {
@@ -1451,10 +1475,15 @@ textarea {
   line-height: 1.35;
 }
 
-.gallery-category {
-  color: var(--texte-secondaire);
-  font-size: 0.8125rem;
-  font-weight: 400;
+.gallery-group + .gallery-group {
+  margin-top: 3rem;
+}
+
+.gallery-group h3 {
+  margin-bottom: 1.25rem;
+  padding-top: 0.875rem;
+  border-top: 2px solid var(--marine);
+  font-size: 1.25rem;
 }
 
 @media (min-width: 768px) {

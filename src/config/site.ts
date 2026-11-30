@@ -28,7 +28,7 @@ export const siteConfig = {
   host: "Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis",
   domain: "[DOMAINE À RENSEIGNER]",
   /** Chemin du logo dans /public (ex. "/logo.svg"). null = emplacement réservé. */
-  logo: "/logo.webp" as string | null,
+  logo: "/logo.svg" as string | null,
   /** Lien vers la fiche d'avis Google. À renseigner seulement s'il existe. */
   googleReviewsUrl: null as string | null,
 } as const;
