@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo";
@@ -16,7 +17,10 @@ export default function PrivacyPolicyPage() {
       <section className="section">
         <div className="container prose">
           <h2>Responsable du traitement</h2>
-          <p>{siteConfig.legalName}</p>
+          <p>
+            {siteConfig.name}. L’identité de l’éditeur figure dans les{" "}
+            <Link href="/mentions-legales/">mentions légales</Link>.
+          </p>
           <h2>Données concernées</h2>
           <p>
             Le formulaire de contact collecte les informations que vous
@@ -32,9 +36,10 @@ export default function PrivacyPolicyPage() {
           </p>
           <h2>Vos droits</h2>
           <p>
-            Pour toute question ou demande relative à vos données, contactez :{" "}
-            {siteConfig.email}. [MODALITÉS DE RÉCLAMATION AUPRÈS DE LA CNIL À
-            VÉRIFIER.]
+            Pour toute question ou demande relative à vos données, appelez le{" "}
+            {siteConfig.phone} ou utilisez le{" "}
+            <Link href="/contact/">formulaire de contact</Link>. [MODALITÉS DE
+            RÉCLAMATION AUPRÈS DE LA CNIL À VÉRIFIER.]
           </p>
           <p className="notice">
             Cette page contient des éléments à vérifier et compléter avant la

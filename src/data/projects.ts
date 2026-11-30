@@ -23,7 +23,7 @@ export type Photo = {
 export type Project = {
   title: string;
   category: ProjectCategory;
-  /** Pièce, ville et travaux réalisés, en une ligne. */
+  /** Pièce et travaux réalisés, en une ligne. */
   summary: string;
   beforeImage: string;
   afterImage: string;
@@ -42,7 +42,7 @@ export const projects: Project[] = [
   {
     title: "Salle de bain avec baignoire",
     category: "Salle de bain",
-    summary: "Salle de bain, [VILLE] : faïence effet bois, baignoire et meuble double vasque",
+    summary: "Salle de bain : faïence effet bois, baignoire et meuble double vasque",
     beforeImage: "/realisations/sdb-bois-avant.webp",
     afterImage: "/realisations/sdb-bois-apres.webp",
     beforeLabel: "Pendant",
@@ -58,7 +58,7 @@ export const projects: Project[] = [
   {
     title: "Cuisine avec îlot",
     category: "Cuisine",
-    summary: "Cuisine, [VILLE] : îlot central, façades bois et murs sombres",
+    summary: "Cuisine : îlot central, façades bois et murs sombres",
     beforeImage: "/realisations/cuisine-ilot-avant.webp",
     afterImage: "/realisations/cuisine-ilot-apres.webp",
     beforeLabel: "Pendant",

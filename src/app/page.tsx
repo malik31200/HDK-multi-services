@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BeforeAfterPair } from "@/components/before-after-pair";
 import { CallButton } from "@/components/call-button";
 import { ContactForm } from "@/components/contact-form";
+import { DrawOnView } from "@/components/draw-on-view";
 import { ArrowIcon } from "@/components/icons";
 import { SectionHeading } from "@/components/section-heading";
 import { TapeMark } from "@/components/tape-mark";
@@ -69,7 +70,7 @@ export default function Home() {
           <SectionHeading id="avant-apres" title="Avant / après" />
           <BeforeAfterPair project={featuredProject} />
           <div className="ba-footer">
-            <p>{featuredProject?.summary ?? "[Pièce, ville et travaux réalisés]"}</p>
+            <p>{featuredProject?.summary ?? "[Pièce et travaux réalisés]"}</p>
             <Link className="link-arrow" href="/realisations/">
               Voir les réalisations
               <ArrowIcon size={18} />
@@ -123,14 +124,16 @@ export default function Home() {
       <section className="section section-white" aria-labelledby="etapes">
         <div className="container">
           <SectionHeading id="etapes" title="Votre projet, étape par étape" />
-          <ol className="steps">
-            {steps.map((step) => (
-              <li key={step.title}>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </li>
-            ))}
-          </ol>
+          <DrawOnView>
+            <ol className="steps">
+              {steps.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </DrawOnView>
         </div>
       </section>
 

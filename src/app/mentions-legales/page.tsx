@@ -18,8 +18,14 @@ export default function LegalNoticePage() {
           <h2>Éditeur du site</h2>
           <dl className="info-list">
             <div>
-              <dt>Nom ou raison sociale</dt>
-              <dd>{siteConfig.legalName}</dd>
+              <dt>Entreprise</dt>
+              <dd>
+                {siteConfig.legalName}, {siteConfig.legalForm}
+              </dd>
+            </div>
+            <div>
+              <dt>Nom commercial</dt>
+              <dd>{siteConfig.name}</dd>
             </div>
             <div>
               <dt>Adresse</dt>
@@ -32,7 +38,15 @@ export default function LegalNoticePage() {
               <dd>{siteConfig.siret}</dd>
             </div>
             <div>
-              <dt>Contact</dt>
+              <dt>N° TVA intracommunautaire</dt>
+              <dd>{siteConfig.vatNumber}</dd>
+            </div>
+            <div>
+              <dt>Téléphone</dt>
+              <dd>{siteConfig.phone}</dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
               <dd>{siteConfig.email}</dd>
             </div>
           </dl>

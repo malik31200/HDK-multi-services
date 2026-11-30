@@ -27,12 +27,8 @@ export default function ContactPage() {
                 <dd>{siteConfig.phone}</dd>
               </div>
               <div>
-                <dt>E-mail</dt>
-                <dd>{siteConfig.email}</dd>
-              </div>
-              <div>
                 <dt>Zone d’intervention</dt>
-                <dd>Toulouse et {siteConfig.communes}</dd>
+                <dd>{siteConfig.area}</dd>
               </div>
               <div>
                 <dt>Horaires</dt>

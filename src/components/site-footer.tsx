@@ -42,14 +42,8 @@ export function SiteFooter() {
               </dd>
             </div>
             <div>
-              <dt>E-mail</dt>
-              <dd>{siteConfig.email}</dd>
-            </div>
-            <div>
               <dt>Zone</dt>
-              <dd>
-                Toulouse et {siteConfig.communes}
-              </dd>
+              <dd>{siteConfig.area}</dd>
             </div>
             <div>
               <dt>Horaires</dt>

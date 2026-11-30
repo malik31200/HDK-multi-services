@@ -29,7 +29,7 @@ const businessSchema = {
   name: siteConfig.name,
   areaServed: { "@type": "City", name: "Toulouse" },
   telephone: siteConfig.phone,
-  email: siteConfig.email,
+  foundingDate: String(siteConfig.foundingYear),
   ...(homeUrl
     ? {
         url: homeUrl,
